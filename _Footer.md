@@ -1,6 +1,4 @@
-[### hello
 
-show text](https://cloud.tencent.com/developer/article/1198333
 
 1.传统的收发报文方式都必须采用硬中断来做通讯，每次硬中断大约消耗100微秒，这还不算因为终止上下文所带来的Cache Miss。
 2.数据必须从内核态用户态之间切换拷贝带来大量CPU消耗，全局锁竞争。
@@ -8,6 +6,7 @@ show text](https://cloud.tencent.com/developer/article/1198333
 4.内核工作在多核上，为可全局一致，即使采用Lock Free，也避免不了锁总线、内存屏障带来的性能损耗。
 5.从网卡到业务进程，经过的路径太长，有些其实未必要的，例如netfilter框架，这些都带来一定的消耗，而且容易Cache Miss
 
+![image](https://user-images.githubusercontent.com/33516039/172515332-50ee4c74-8699-4c99-a505-783ea7ecbc46.png)
 
 1、传统服务器可能有如下潜在的问题
 	• 异步模式的弊端
@@ -55,12 +54,3 @@ dpdk优势:
 dpdk劣势
 	• 内核栈转移至用户层增加了开发成本.
 	• 低负荷服务器不实用，会造成内核空转.
-
-
-
-
-
-
-
-		
-)
