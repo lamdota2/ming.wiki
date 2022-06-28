@@ -1,1 +1,1 @@
-[程序]()
+[程序](https://github.com/lamdota2/ming/wiki)
